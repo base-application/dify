@@ -683,8 +683,16 @@ services:
 
   # Frontend web application.
   web:
-    image: langgenius/dify-web:1.9.1
+    build:
+      context: ../web
+      dockerfile: Dockerfile
     restart: always
+    volumes:
+      # Mount the entire web source code for development
+      - ../web:/app/web
+      # Exclude node_modules to avoid conflicts
+      - /app/web/node_modules
+      - /app/web/.next
     environment:
       CONSOLE_API_URL: ${CONSOLE_API_URL:-}
       APP_API_URL: ${APP_API_URL:-}

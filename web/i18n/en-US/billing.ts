@@ -64,7 +64,7 @@ const translation = {
     apiRateLimit: 'API Rate Limit',
     apiRateLimitUnit: '{{count,number}}/day',
     unlimitedApiRate: 'No API Rate Limit',
-    apiRateLimitTooltip: 'API Rate Limit applies to all requests made through the Dify API, including text generation, chat conversations, workflow executions, and document processing.',
+    apiRateLimitTooltip: 'API Rate Limit applies to all requests made through the LibrAI API, including text generation, chat conversations, workflow executions, and document processing.',
     documentProcessingPriority: ' Document Processing',
     documentProcessingPriorityUpgrade: 'Process more data with higher accuracy at faster speeds.',
     priority: {
