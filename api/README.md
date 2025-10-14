@@ -1,4 +1,4 @@
-# Dify Backend API
+# LibrAI Backend API
 
 ## Usage
 
@@ -6,7 +6,7 @@
 >
 > In the v1.3.0 release, `poetry` has been replaced with
 > [`uv`](https://docs.astral.sh/uv/) as the package manager
-> for Dify API backend service.
+> for LibrAI API backend service.
 
 1. Start the docker-compose stack
 
@@ -44,7 +44,7 @@
 
 1. Create environment.
 
-   Dify API service uses [UV](https://docs.astral.sh/uv/) to manage dependencies.
+   LibrAI API service uses [UV](https://docs.astral.sh/uv/) to manage dependencies.
    First, you need to add the uv package manager, if you don't have it already.
 
    ```bash
@@ -73,7 +73,7 @@
    uv run flask run --host 0.0.0.0 --port=5001 --debug
    ```
 
-1. Start Dify [web](../web) service.
+1. Start LibrAI [web](../web) service.
 
 1. Setup your application by visiting `http://localhost:3000`.
 
