@@ -1,0 +1,11 @@
+# Railway 配置文件 - Dify Worker 服务
+# 这个配置文件定义了 Dify Worker 后台任务处理服务的构建和部署设置
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "../api/Dockerfile"
+watchPatterns = ["../api/**"]
+
+[deploy]
+startCommand = "python -m celery -A app.celery worker -P gevent -c 1 --loglevel INFO -Q dataset,generation,mail,ops_trace,app_deletion"
+restartPolicyType = "ON_FAILURE"

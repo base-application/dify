@@ -1,0 +1,13 @@
+# Railway 配置文件 - Dify API 服务
+# 这个配置文件定义了 Dify API 服务的构建和部署设置
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "api/Dockerfile"
+watchPatterns = ["api/**"]
+
+[deploy]
+startCommand = "python -m gunicorn --bind 0.0.0.0:5001 --workers 1 --timeout 200 --preload --max-requests 1000 --max-requests-jitter 50 --access-logfile - --error-logfile - app:app"
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"

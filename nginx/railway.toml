@@ -1,0 +1,13 @@
+# Railway 配置文件 - Nginx 反向代理服务
+# 这个配置文件定义了 Nginx 反向代理服务的构建和部署设置
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+watchPatterns = ["**"]
+
+[deploy]
+startCommand = "nginx -g 'daemon off;'"
+healthcheckPath = "/"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"

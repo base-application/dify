@@ -1,0 +1,13 @@
+# Railway 配置文件 - Dify Web 服务
+# 这个配置文件定义了 Dify Web 前端服务的构建和部署设置
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+watchPatterns = ["**"]
+
+[deploy]
+startCommand = "pm2-runtime start ecosystem.config.js"
+healthcheckPath = "/"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"

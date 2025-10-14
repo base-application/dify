@@ -1,0 +1,153 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "services": {
+    "api": {
+      "name": "dify-api",
+      "description": "Dify API 服务 - 提供核心 API 功能",
+      "rootDirectory": "/",
+      "configFile": "railway.toml",
+      "environmentVariables": {
+        "PORT": "5001",
+        "FLASK_APP": "app.py",
+        "FLASK_ENV": "production",
+        "PYTHONPATH": "/app/api",
+        "EDITION": "SELF_HOSTED",
+        "DEPLOY_ENV": "PRODUCTION",
+        "LOG_LEVEL": "INFO"
+      },
+      "dependencies": ["postgres", "redis"]
+    },
+    "worker": {
+      "name": "dify-worker",
+      "description": "Dify Worker 服务 - 处理后台任务",
+      "rootDirectory": "/worker",
+      "configFile": "railway.toml",
+      "environmentVariables": {
+        "PYTHONPATH": "/app/api",
+        "EDITION": "SELF_HOSTED",
+        "DEPLOY_ENV": "PRODUCTION",
+        "LOG_LEVEL": "INFO",
+        "CELERY_WORKER_CLASS": "gevent",
+        "CELERY_WORKER_AMOUNT": "1"
+      },
+      "dependencies": ["postgres", "redis"]
+    },
+    "web": {
+      "name": "dify-web",
+      "description": "Dify Web 服务 - 前端界面",
+      "rootDirectory": "/web",
+      "configFile": "railway.toml",
+      "environmentVariables": {
+        "NODE_ENV": "production",
+        "EDITION": "SELF_HOSTED",
+        "DEPLOY_ENV": "PRODUCTION",
+        "PORT": "3000",
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "PM2_INSTANCES": "1"
+      },
+      "dependencies": ["api"]
+    },
+    "nginx": {
+      "name": "dify-nginx",
+      "description": "Nginx 反向代理服务",
+      "rootDirectory": "/nginx",
+      "configFile": "railway.toml",
+      "environmentVariables": {
+        "NGINX_PORT": "80"
+      },
+      "dependencies": ["api", "web"],
+      "optional": true
+    }
+  },
+  "databases": {
+    "postgres": {
+      "name": "dify-postgres",
+      "type": "postgresql",
+      "template": "postgres-ssl",
+      "description": "PostgreSQL 数据库服务",
+      "environmentVariables": {
+        "POSTGRES_DB": "dify",
+        "POSTGRES_USER": "postgres",
+        "SSL_CERT_DAYS": "820",
+        "LOG_TO_STDOUT": "true"
+      }
+    },
+    "redis": {
+      "name": "dify-redis",
+      "type": "redis",
+      "template": "redis",
+      "description": "Redis 缓存服务",
+      "environmentVariables": {}
+    }
+  },
+  "networking": {
+    "privateNetworking": true,
+    "publicDomains": {
+      "web": {
+        "generateDomain": true,
+        "customDomain": null
+      },
+      "api": {
+        "generateDomain": true,
+        "customDomain": null
+      },
+      "nginx": {
+        "generateDomain": true,
+        "customDomain": null
+      }
+    }
+  },
+  "volumes": {
+    "api-storage": {
+      "mountPath": "/app/api/storage",
+      "size": "1GB",
+      "attachedTo": ["api", "worker"]
+    }
+  },
+  "deployment": {
+    "strategy": "rolling",
+    "healthChecks": {
+      "api": {
+        "path": "/health",
+        "timeout": 300,
+        "interval": 30
+      },
+      "web": {
+        "path": "/",
+        "timeout": 300,
+        "interval": 30
+      }
+    },
+    "scaling": {
+      "api": {
+        "minReplicas": 1,
+        "maxReplicas": 3
+      },
+      "worker": {
+        "minReplicas": 1,
+        "maxReplicas": 2
+      },
+      "web": {
+        "minReplicas": 1,
+        "maxReplicas": 2
+      }
+    }
+  },
+  "monitoring": {
+    "logs": {
+      "retention": "7d",
+      "level": "INFO"
+    },
+    "metrics": {
+      "enabled": true,
+      "retention": "30d"
+    }
+  },
+  "backup": {
+    "postgres": {
+      "enabled": true,
+      "schedule": "0 2 * * *",
+      "retention": "7d"
+    }
+  }
+}
